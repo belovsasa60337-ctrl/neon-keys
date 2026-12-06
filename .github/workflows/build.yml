@@ -11,7 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o NeonKeys.zip
+        run: |
+          [ -f "NeonKeys.zip" ] && unzip -o "NeonKeys.zip"
+          [ -f "NeonKeys (1).zip" ] && unzip -o "NeonKeys (1).zip"
+          ls
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
