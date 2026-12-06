@@ -10,10 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Unzip project
         run: |
-          for f in "NeonKeys.zip" "NeonKeys (1).zip" "NeonKeys (2).zip" "NeonKeys (3).zip"; do
-            if [ -f "$f" ]; then unzip -o "$f"; fi
+          git ls-files '*.zip' | while read -r f; do
+            echo "$(git log -1 --format=%ct -- "$f")|$f"
+          done | sort -n | while IFS='|' read -r t f; do
+            echo "Unzipping $f"
+            unzip -o "$f"
           done
           ls
       - uses: actions/setup-java@v4
