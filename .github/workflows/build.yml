@@ -12,8 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: |
-          [ -f "NeonKeys.zip" ] && unzip -o "NeonKeys.zip"
-          [ -f "NeonKeys (1).zip" ] && unzip -o "NeonKeys (1).zip"
+          for f in "NeonKeys.zip" "NeonKeys (1).zip" "NeonKeys (2).zip" "NeonKeys (3).zip"; do
+            if [ -f "$f" ]; then unzip -o "$f"; fi
+          done
           ls
       - uses: actions/setup-java@v4
         with:
